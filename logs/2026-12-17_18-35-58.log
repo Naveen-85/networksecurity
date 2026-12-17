@@ -1,0 +1,5 @@
+[2026-12-17 18:35:58,548] 25 root - INFO - Data Ingestion Started
+[2026-12-17 18:36:04,398] 95 root - INFO - Performed train-test split on dataframe
+[2026-12-17 18:36:04,399] 103 root - INFO - Exporting train and test files
+[2026-12-17 18:36:04,489] 117 root - INFO - Exported train and test file paths
+[2026-12-17 18:36:04,490] 29 root - INFO - Data Ingestion Completed
