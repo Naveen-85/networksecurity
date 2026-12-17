@@ -3,3 +3,6 @@ pandas
 numpy
 scikit-learn
 matplotlib
+pymongo>=4.3,<5
+-e .
+certifi
