@@ -4,5 +4,7 @@ numpy
 scikit-learn
 matplotlib
 pymongo>=4.3,<5
--e .
+#-e .
 certifi
+pyaml
+mlflow

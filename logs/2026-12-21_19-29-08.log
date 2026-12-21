@@ -1,0 +1,13 @@
+[2026-12-21 19:29:09,451] 33 root - INFO - Data Ingestion Started
+[2026-12-21 19:29:16,040] 95 root - INFO - Performed train-test split on dataframe
+[2026-12-21 19:29:16,041] 103 root - INFO - Exporting train and test files
+[2026-12-21 19:29:16,125] 117 root - INFO - Exported train and test file paths
+[2026-12-21 19:29:16,126] 39 root - INFO - Data Ingestion Completed
+[2026-12-21 19:29:16,134] 55 root - INFO - Data Validation Started
+[2026-12-21 19:29:16,201] 63 root - INFO - Required number of columns: 31
+[2026-12-21 19:29:16,201] 67 root - INFO - DataFrame has columns: 31
+[2026-12-21 19:29:16,207] 63 root - INFO - Required number of columns: 31
+[2026-12-21 19:29:16,207] 67 root - INFO - DataFrame has columns: 31
+[2026-12-21 19:29:16,433] 61 root - INFO - Data Validation Completed
+[2026-12-21 19:29:16,434] 80 root - INFO - Data Transformation Started
+[2026-12-21 19:29:16,434] 81 root - INFO - Starting data transformation
