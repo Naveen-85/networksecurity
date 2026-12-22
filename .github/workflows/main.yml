@@ -104,6 +104,6 @@ jobs:
           docker run -d \
             --name networksecurity \
             --restart unless-stopped \
-            -p 127.0.0.1:8000:8000 \
+            -p 8000:8000 \
             --env-file /home/ubuntu/networksecurity.env \
             "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
