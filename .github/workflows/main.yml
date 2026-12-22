@@ -1,4 +1,4 @@
-name: workflow
+name: NetworkSecurity CI/CD
 
 on:
   push:
@@ -7,17 +7,58 @@ on:
     paths-ignore:
       - 'README.md'
 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
+
   integration:
     name: Continuous Integration
     runs-on: ubuntu-latest
 
     steps:
+
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
-      - name: Lint code
-        run: echo "Linting repository"
+      - name: Check Python Syntax
+        run: python3 -m compileall -q networksecurity app.py
 
-      - name: Run unit tests
-        run: echo "Running unit tests"
+      - name: Check Model Files
+        run: |
+          test -f final_model/model.pkl
+          test -f final_model/preprocessor.pkl
+
+  build-and-push-ecr-image:
+    name: Continuous Delivery
+    needs: integration
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag and push Docker image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: networksecurity
+          IMAGE_TAG: latest
+
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
