@@ -8,3 +8,4 @@ pymongo>=4.3,<5
 certifi
 pyaml
 mlflow
+fastapi

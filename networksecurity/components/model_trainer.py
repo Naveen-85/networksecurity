@@ -41,6 +41,8 @@ from sklearn.ensemble import (
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
 
+mlflow.set_experiment("NetworkSecurity")
+
 
 class ModelTrainer:
 
@@ -82,6 +84,8 @@ class ModelTrainer:
                 recall_score = classificationmetric.recall_score
 
 
+                # Track model performance metrics
+
                 mlflow.log_metric("f1_score", f1_score)
 
                 mlflow.log_metric("precision", precision_score)
@@ -89,17 +93,29 @@ class ModelTrainer:
                 mlflow.log_metric("recall_score", recall_score)
 
 
+                # Track model name
+
                 mlflow.log_param(
                     "model_name",
                     type(best_model).__name__
                 )
 
+
+                # Track model hyperparameters
+
                 mlflow.log_params(best_model.get_params())
 
 
-                mlflow.sklearn.log_model(
-                    best_model,
-                    "model"
+                # Temporarily skip MLflow model serialization
+                # to avoid the skops untrusted types error
+
+                # mlflow.sklearn.log_model(
+                #     best_model,
+                #     "model"
+                # )
+
+                logging.info(
+                    f"MLflow tracking completed: {run_name}"
                 )
 
         except Exception as e:
@@ -124,6 +140,8 @@ class ModelTrainer:
             "AdaBoost": AdaBoostClassifier(),
         }
 
+
+        # Define hyperparameters
 
         params = {
 
@@ -276,17 +294,36 @@ class ModelTrainer:
         # Save combined model in Artifacts folder
 
         save_object(
-            self.model_trainer_config.trained_model_file_path,
+            file_path=self.model_trainer_config.trained_model_file_path,
             obj=Network_Model
+        )
+
+
+        # Create final_model directory
+
+        os.makedirs(
+            "final_model",
+            exist_ok=True
         )
 
 
         # Save final trained model
 
         save_object(
-            "final_model/model.pkl",
-            best_model
+            file_path=os.path.join("final_model", "model.pkl"),
+            obj=best_model
         )
+
+
+        # Save fitted preprocessing object
+
+        save_object(
+            file_path=os.path.join("final_model", "preprocessor.pkl"),
+            obj=preprocessor
+        )
+
+
+        logging.info("Final model and preprocessor saved successfully")
 
 
         # Create Model Trainer Artifact

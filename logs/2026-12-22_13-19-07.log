@@ -1,0 +1,36 @@
+[2026-12-22 13:19:13,261] 37 root - INFO - Data Ingestion Started
+[2026-12-22 13:19:19,674] 95 root - INFO - Performed train-test split on dataframe
+[2026-12-22 13:19:19,675] 103 root - INFO - Exporting train and test files
+[2026-12-22 13:19:19,766] 117 root - INFO - Exported train and test file paths
+[2026-12-22 13:19:19,766] 43 root - INFO - Data Ingestion Completed
+[2026-12-22 13:19:19,774] 59 root - INFO - Data Validation Started
+[2026-12-22 13:19:19,841] 63 root - INFO - Required number of columns: 31
+[2026-12-22 13:19:19,841] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 13:19:19,843] 63 root - INFO - Required number of columns: 31
+[2026-12-22 13:19:19,843] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 13:19:20,075] 65 root - INFO - Data Validation Completed
+[2026-12-22 13:19:20,076] 84 root - INFO - Data Transformation Started
+[2026-12-22 13:19:20,076] 81 root - INFO - Starting data transformation
+[2026-12-22 13:19:20,146] 58 root - INFO - Initializing data transformer
+[2026-12-22 13:19:20,146] 64 root - INFO - KNNImputer parameters: {'missing_values': nan, 'n_neighbors': 3, 'weights': 'uniform'}
+[2026-12-22 13:19:20,257] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:19:20,261] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:19:20,261] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:19:20,264] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:19:20,265] 202 root - INFO - Data transformation completed successfully
+[2026-12-22 13:19:20,266] 90 root - INFO - Data Transformation Completed
+[2026-12-22 13:19:20,266] 106 root - INFO - Model Training Started
+[2026-12-22 13:24:42,127] 213 root - INFO - Model Report: {'Random Forest': 0.8636299988331194, 'Decision Tree': 0.8378302688826285, 'Gradient Boosting': 0.839673106736235, 'Logistic Regression': 0.6922460784477154, 'AdaBoost': 0.7014602677157479}
+[2026-12-22 13:24:42,128] 215 root - INFO - Best Model: Random Forest
+[2026-12-22 13:24:42,128] 217 root - INFO - Best Model Score: 0.8636299988331194
+[2026-12-22 13:24:43,117] 117 root - INFO - MLflow tracking completed: Training
+[2026-12-22 13:24:43,408] 117 root - INFO - MLflow tracking completed: Testing
+[2026-12-22 13:24:43,440] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:24:43,499] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:24:43,500] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:24:43,561] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:24:43,562] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:24:43,566] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:24:43,566] 326 root - INFO - Final model and preprocessor saved successfully
+[2026-12-22 13:24:43,566] 343 root - INFO - Model Trainer Artifact: ModelTrainerArtifact(trained_model_file_path='Artifacts\\12_22_2026_13_19_13\\model_trainer\\trained_model\\model.pkl', train_metric_artifact=ClassificationMetricArtifact(f1_score=0.9915487221260564, precision_score=0.9898353323846311, recall_score=0.9932680538555692), test_metric_artifact=ClassificationMetricArtifact(f1_score=0.9707278481012658, precision_score=0.9638648860958366, recall_score=0.9776892430278884))
+[2026-12-22 13:24:43,571] 112 root - INFO - Model Training Completed

@@ -1,0 +1,76 @@
+[2026-12-22 13:56:45,555] 161 root - INFO - Training Pipeline Started
+[2026-12-22 13:56:45,582] 42 root - INFO - Start Data Ingestion
+[2026-12-22 13:56:53,129] 95 root - INFO - Performed train-test split on dataframe
+[2026-12-22 13:56:53,131] 103 root - INFO - Exporting train and test files
+[2026-12-22 13:56:53,251] 117 root - INFO - Exported train and test file paths
+[2026-12-22 13:56:53,253] 52 root - INFO - Data Ingestion Completed: DataIngestionArtifact(trained_file_path='Artifacts\\12_22_2026_13_56_45\\data_ingestion\\ingested\\train.csv', test_file_path='Artifacts\\12_22_2026_13_56_45\\data_ingestion\\ingested\\test.csv')
+[2026-12-22 13:56:53,264] 78 root - INFO - Start Data Validation
+[2026-12-22 13:56:53,359] 63 root - INFO - Required number of columns: 31
+[2026-12-22 13:56:53,359] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 13:56:53,359] 63 root - INFO - Required number of columns: 31
+[2026-12-22 13:56:53,359] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 13:56:53,643] 84 root - INFO - Data Validation Completed
+[2026-12-22 13:56:53,644] 113 root - INFO - Start Data Transformation
+[2026-12-22 13:56:53,644] 81 root - INFO - Starting data transformation
+[2026-12-22 13:56:53,745] 58 root - INFO - Initializing data transformer
+[2026-12-22 13:56:53,746] 64 root - INFO - KNNImputer parameters: {'missing_values': nan, 'n_neighbors': 3, 'weights': 'uniform'}
+[2026-12-22 13:56:53,902] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:56:53,908] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:56:53,908] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:56:53,912] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:56:53,913] 202 root - INFO - Data transformation completed successfully
+[2026-12-22 13:56:53,914] 119 root - INFO - Data Transformation Completed
+[2026-12-22 13:56:53,914] 143 root - INFO - Start Model Training
+[2026-12-22 14:03:41,519] 213 root - INFO - Model Report: {'Random Forest': 0.8728441881011519, 'Decision Tree': 0.8488872960042675, 'Gradient Boosting': 0.847044458150661, 'Logistic Regression': 0.6922460784477154, 'AdaBoost': 0.7014602677157479}
+[2026-12-22 14:03:41,519] 215 root - INFO - Best Model: Random Forest
+[2026-12-22 14:03:41,520] 217 root - INFO - Best Model Score: 0.8728441881011519
+[2026-12-22 14:03:42,324] 117 root - INFO - MLflow tracking completed: Training
+[2026-12-22 14:03:42,575] 117 root - INFO - MLflow tracking completed: Testing
+[2026-12-22 14:03:42,619] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:03:42,632] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:03:42,632] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:03:42,646] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:03:42,646] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:03:42,650] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:03:42,650] 326 root - INFO - Final model and preprocessor saved successfully
+[2026-12-22 14:03:42,650] 343 root - INFO - Model Trainer Artifact: ModelTrainerArtifact(trained_model_file_path='Artifacts\\12_22_2026_13_56_45\\model_trainer\\trained_model\\model.pkl', train_metric_artifact=ClassificationMetricArtifact(f1_score=0.9915487221260564, precision_score=0.9898353323846311, recall_score=0.9932680538555692), test_metric_artifact=ClassificationMetricArtifact(f1_score=0.9727164887307236, precision_score=0.9654631083202512, recall_score=0.9800796812749004))
+[2026-12-22 14:03:42,653] 149 root - INFO - Model Training Completed
+[2026-12-22 14:03:42,653] 198 root - INFO - Training Pipeline Completed Successfully
+[2026-12-22 14:03:42,659] 161 root - INFO - Training Pipeline Started
+[2026-12-22 14:03:42,660] 42 root - INFO - Start Data Ingestion
+[2026-12-22 14:03:49,436] 95 root - INFO - Performed train-test split on dataframe
+[2026-12-22 14:03:49,437] 103 root - INFO - Exporting train and test files
+[2026-12-22 14:03:49,522] 117 root - INFO - Exported train and test file paths
+[2026-12-22 14:03:49,522] 52 root - INFO - Data Ingestion Completed: DataIngestionArtifact(trained_file_path='Artifacts\\12_22_2026_14_03_42\\data_ingestion\\ingested\\train.csv', test_file_path='Artifacts\\12_22_2026_14_03_42\\data_ingestion\\ingested\\test.csv')
+[2026-12-22 14:03:49,530] 78 root - INFO - Start Data Validation
+[2026-12-22 14:03:49,594] 63 root - INFO - Required number of columns: 31
+[2026-12-22 14:03:49,594] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 14:03:49,594] 63 root - INFO - Required number of columns: 31
+[2026-12-22 14:03:49,594] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 14:03:49,929] 84 root - INFO - Data Validation Completed
+[2026-12-22 14:03:49,930] 113 root - INFO - Start Data Transformation
+[2026-12-22 14:03:49,930] 81 root - INFO - Starting data transformation
+[2026-12-22 14:03:50,029] 58 root - INFO - Initializing data transformer
+[2026-12-22 14:03:50,030] 64 root - INFO - KNNImputer parameters: {'missing_values': nan, 'n_neighbors': 3, 'weights': 'uniform'}
+[2026-12-22 14:03:50,062] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:03:50,067] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:03:50,067] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:03:50,072] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:03:50,072] 202 root - INFO - Data transformation completed successfully
+[2026-12-22 14:03:50,073] 119 root - INFO - Data Transformation Completed
+[2026-12-22 14:03:50,074] 143 root - INFO - Start Model Training
+[2026-12-22 14:09:41,064] 213 root - INFO - Model Report: {'Random Forest': 0.8673156745403324, 'Decision Tree': 0.8525729717114805, 'Gradient Boosting': 0.839673106736235, 'Logistic Regression': 0.6922460784477154, 'AdaBoost': 0.7014602677157479}
+[2026-12-22 14:09:41,064] 215 root - INFO - Best Model: Random Forest
+[2026-12-22 14:09:41,064] 217 root - INFO - Best Model Score: 0.8673156745403324
+[2026-12-22 14:09:41,584] 117 root - INFO - MLflow tracking completed: Training
+[2026-12-22 14:09:41,885] 117 root - INFO - MLflow tracking completed: Testing
+[2026-12-22 14:09:41,918] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:09:41,978] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:09:41,978] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:09:42,039] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:09:42,039] 61 root - INFO - Entered the save_object method
+[2026-12-22 14:09:42,044] 68 root - INFO - Exited the save_object method
+[2026-12-22 14:09:42,044] 326 root - INFO - Final model and preprocessor saved successfully
+[2026-12-22 14:09:42,044] 343 root - INFO - Model Trainer Artifact: ModelTrainerArtifact(trained_model_file_path='Artifacts\\12_22_2026_14_03_42\\model_trainer\\trained_model\\model.pkl', train_metric_artifact=ClassificationMetricArtifact(f1_score=0.9915504428382368, precision_score=0.9896362527941476, recall_score=0.9934720522235823), test_metric_artifact=ClassificationMetricArtifact(f1_score=0.9715415019762846, precision_score=0.9639215686274509, recall_score=0.9792828685258964))
+[2026-12-22 14:09:42,049] 149 root - INFO - Model Training Completed
+[2026-12-22 14:09:42,050] 198 root - INFO - Training Pipeline Completed Successfully

@@ -1,0 +1,25 @@
+[2026-12-22 13:07:46,219] 37 root - INFO - Data Ingestion Started
+[2026-12-22 13:07:52,848] 95 root - INFO - Performed train-test split on dataframe
+[2026-12-22 13:07:52,849] 103 root - INFO - Exporting train and test files
+[2026-12-22 13:07:52,933] 117 root - INFO - Exported train and test file paths
+[2026-12-22 13:07:52,934] 43 root - INFO - Data Ingestion Completed
+[2026-12-22 13:07:52,944] 59 root - INFO - Data Validation Started
+[2026-12-22 13:07:53,006] 63 root - INFO - Required number of columns: 31
+[2026-12-22 13:07:53,006] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 13:07:53,006] 63 root - INFO - Required number of columns: 31
+[2026-12-22 13:07:53,007] 67 root - INFO - DataFrame has columns: 31
+[2026-12-22 13:07:53,233] 65 root - INFO - Data Validation Completed
+[2026-12-22 13:07:53,234] 84 root - INFO - Data Transformation Started
+[2026-12-22 13:07:53,235] 81 root - INFO - Starting data transformation
+[2026-12-22 13:07:53,297] 58 root - INFO - Initializing data transformer
+[2026-12-22 13:07:53,297] 64 root - INFO - KNNImputer parameters: {'missing_values': nan, 'n_neighbors': 3, 'weights': 'uniform'}
+[2026-12-22 13:07:53,506] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:07:53,511] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:07:53,511] 61 root - INFO - Entered the save_object method
+[2026-12-22 13:07:53,516] 68 root - INFO - Exited the save_object method
+[2026-12-22 13:07:53,517] 202 root - INFO - Data transformation completed successfully
+[2026-12-22 13:07:53,518] 90 root - INFO - Data Transformation Completed
+[2026-12-22 13:07:53,518] 106 root - INFO - Model Training Started
+[2026-12-22 13:13:33,774] 195 root - INFO - Model Report: {'Random Forest': 0.8691585123939389, 'Decision Tree': 0.8452016202970545, 'Gradient Boosting': 0.8378302688826285, 'Logistic Regression': 0.6922460784477154, 'AdaBoost': 0.7014602677157479}
+[2026-12-22 13:13:33,775] 197 root - INFO - Best Model: Random Forest
+[2026-12-22 13:13:33,775] 199 root - INFO - Best Model Score: 0.8691585123939389
