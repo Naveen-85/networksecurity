@@ -5,23 +5,25 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'README.md'
+      - "README.md"
 
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: networksecurity-deployment
+  cancel-in-progress: false
+
 jobs:
 
-  # ================= CONTINUOUS INTEGRATION =================
-
+  # 1. Continuous Integration
   integration:
     name: Continuous Integration
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Code
         uses: actions/checkout@v6
 
@@ -34,32 +36,26 @@ jobs:
           test -f final_model/preprocessor.pkl
 
 
-  # ================= CONTINUOUS DELIVERY =================
-
+  # 2. Continuous Delivery
   build-and-push-ecr-image:
     name: Continuous Delivery
     needs: integration
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Code
         uses: actions/checkout@v6
 
-
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v5
-
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
-
 
       - name: Build, tag and push Docker image
         id: build-image
@@ -75,3 +71,39 @@ jobs:
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
 
           echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+
+  # 3. Continuous Deployment
+  Continuous-Deployment:
+    name: Continuous Deployment
+    needs: build-and-push-ecr-image
+    runs-on: [self-hosted, linux, x64]
+
+    env:
+      ECR_REGISTRY: ${{ secrets.AWS_ECR_LOGIN_URI }}
+      ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY_NAME }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+
+    steps:
+      - name: Login to Amazon ECR
+        shell: bash
+        run: |
+          aws ecr get-login-password --region "$AWS_REGION" |
+            docker login --username AWS --password-stdin "$ECR_REGISTRY"
+
+      - name: Pull latest Docker image
+        run: |
+          docker pull "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+
+      - name: Stop and remove old container
+        run: |
+          docker rm -f networksecurity || true
+
+      - name: Run Docker container
+        run: |
+          docker run -d \
+            --name networksecurity \
+            --restart unless-stopped \
+            -p 127.0.0.1:8000:8000 \
+            --env-file /home/ubuntu/networksecurity.env \
+            "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
